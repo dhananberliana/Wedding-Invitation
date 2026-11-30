@@ -4505,3 +4505,32 @@ main > #rsvp {
 /* Text remains readable when animation initialization is interrupted. */
 .reveal:not(.reveal-pending) { opacity: 1; transform: none; }
 .reveal.reveal-pending { transition-duration: .45s; transition-delay: 0s; }
+
+
+/* Scrollable wedding wishes: keep long guest lists compact on all devices. */
+#wishes .wishes-list {
+  max-height: 400px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: .35rem .75rem .75rem .35rem;
+  align-content: start;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(106, 77, 54, .45) transparent;
+}
+#wishes .wishes-list:focus-visible {
+  outline: 2px solid #806044;
+  outline-offset: 3px;
+}
+#wishes .wishes-list::-webkit-scrollbar { width: 6px; }
+#wishes .wishes-list::-webkit-scrollbar-thumb {
+  border-radius: 99px;
+  background: rgba(106, 77, 54, .45);
+}
+@media (max-width: 767px) {
+  #wishes .wishes-list {
+    max-height: 300px;
+    padding-right: .45rem;
+  }
+}
